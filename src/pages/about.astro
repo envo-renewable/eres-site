@@ -1,0 +1,72 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHero from '../components/PageHero.astro';
+import Gallery from '../components/Gallery.astro';
+import CTABand from '../components/CTABand.astro';
+import { site } from '../data/site';
+import { strengths } from '../data/approach';
+import { recognition, partners } from '../data/recognition';
+---
+<Base title="About" seoTitle="About ERES: clean energy social enterprise, Guwahati" description="ERES is a Guwahati-based clean energy social enterprise, working since 2018 to bring reliable, affordable solar power to underserved communities across Northeast India." image="disaster-03">
+  <PageHero
+    eyebrow="About ERES"
+    title="A social enterprise for clean energy in the Northeast"
+    lede={`${site.legalName} (ERES) was set up in Guwahati in ${site.founded}. We work to make clean energy accessible, affordable and reliable for rural and remote communities where an unreliable power supply holds back health care, education and livelihoods.`}
+    image="disaster-03"
+    alt="A team on a boat fitted with solar lighting, at dusk"
+  />
+  <section class="section">
+    <div class="wrap two">
+      <div>
+        <span class="eyebrow">What we believe</span>
+        <h2>Energy is a means, not the end</h2>
+        <p>We see decentralised renewable energy as a way to better health care, stronger schools, more productive village enterprises and communities that can face floods and other shocks.</p>
+        <p>So we do not stop at selling equipment. We match the right technology to local needs, work with communities to find them, help people pay for it, and stay to keep it running.</p>
+        <p>Our aim is to become a leading decentralised renewable energy organisation across Northeast India, and to show how clean energy can drive inclusive, sustainable development.</p>
+      </div>
+      <div class="founder">
+        <div class="founder__ph" aria-hidden="true"><span>FI</span></div>
+        <p class="founder__name">{site.founder.name}</p>
+        <p class="small">{site.founder.role}</p>
+        <p>{site.founder.name.split(' ')[0]} has worked in decentralised renewable energy for more than 13 years.</p>
+      </div>
+    </div>
+  </section>
+  <section class="section section--night">
+    <div class="wrap">
+      <div class="head"><span class="eyebrow">How we work</span><h2>What makes ERES different</h2></div>
+      <div class="why">{strengths.map((s) => <div><h3>{s.title}</h3><p>{s.text}</p></div>)}</div>
+    </div>
+  </section>
+  <section class="section">
+    <div class="wrap">
+      <div class="head"><span class="eyebrow">In the field</span><h2>The work behind the numbers</h2><p class="lede">Installing, training and listening, from river boats to community halls.</p></div>
+      <Gallery ids={['disaster-01', 'disaster-06', 'disaster-03', 'events-01', 'events-02', 'livelihood-03']} group="field" />
+    </div>
+  </section>
+  <section class="section section--sand">
+    <div class="wrap">
+      <div class="head"><span class="eyebrow">Recognition</span><h2>Awards and programmes</h2></div>
+      <ul class="rec">{recognition.map((r) => <li><strong>{r.title}</strong><span>{r.by}, {r.year}</span></li>)}</ul>
+      <h3 style="margin-top:3rem">Some of the organisations we have worked with</h3>
+      <ul class="plist">{partners.map((p) => <li>{p}</li>)}</ul>
+    </div>
+  </section>
+  <CTABand />
+</Base>
+<style>
+  .two { display: grid; grid-template-columns: 1.3fr 1fr; gap: clamp(2rem, 5vw, 5rem); align-items: start; }
+  .founder { background: #fff; border-radius: var(--radius); padding: 1.5rem; box-shadow: var(--shadow); }
+  .founder__ph { aspect-ratio: 1; border-radius: var(--radius-sm); background: radial-gradient(circle at 70% 25%, rgb(252 216 0 / 0.35), transparent 45%), var(--c-night); display: grid; place-items: center; color: var(--c-sun); font-family: var(--f-head); font-size: 4rem; font-weight: 600; margin-bottom: 1rem; }
+  .founder__name { font-family: var(--f-head); font-weight: 600; font-size: 1.3rem; margin: 0; }
+  .why { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)); gap: 2rem 2.5rem; }
+  .why div { border-top: 1px solid rgb(255 255 255 / 0.15); padding-top: 1.1rem; }
+  .why p { color: #c8cfdf; margin: 0; }
+  .rec { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 330px), 1fr)); gap: 1rem; }
+  .rec li { background: #fff; border-radius: var(--radius); padding: 1.1rem 1.3rem; display: grid; border-top: 4px solid var(--c-sun); }
+  .rec strong { font-family: var(--f-head); font-weight: 600; }
+  .rec span { color: var(--c-muted); font-size: 0.95rem; }
+  .plist { list-style: none; padding: 0; display: flex; flex-wrap: wrap; gap: 0.6rem; }
+  .plist li { border: 1px solid var(--c-line); border-radius: 999px; padding: 0.45rem 1rem; font-weight: 600; color: var(--c-muted); background: #fff; }
+  @media (max-width: 900px) { .two { grid-template-columns: 1fr; } }
+</style>

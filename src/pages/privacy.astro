@@ -1,0 +1,12 @@
+---
+import Base from '../layouts/Base.astro';
+import { site } from '../data/site';
+---
+<Base title="Privacy" description="How ERES handles information you share through this website.">
+  <section class="section"><div class="wrap prose">
+    <h1>Privacy</h1>
+    <p>When you send an enquiry, we use your name, phone number, email and message only to reply to you. We do not sell or share your details.</p>
+    <p>This website may use Google Analytics and the Meta Pixel to understand how many people visit and which pages are useful. These tools use cookies.</p>
+    <p>To ask about or delete the information you have shared, write to <a href={`mailto:${site.email}`}>{site.email}</a>.</p>
+  </div></section>
+</Base>

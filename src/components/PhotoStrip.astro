@@ -1,0 +1,21 @@
+---
+import { Image, getImage } from 'astro:assets';
+import { photo } from '../lib/photos';
+import { alt } from '../data/photo-alts';
+interface Props { ids: string[]; group?: string }
+const { ids, group = 'strip' } = Astro.props;
+const items = await Promise.all(ids.map(async (id) => ({ id, big: await getImage({ src: photo(id), width: 1800, format: 'webp' }) })));
+---
+<div class="strip" tabindex="0" aria-label="Photos from the field (scroll sideways)">
+  {items.map(({ id, big }) => (
+    <a href={big.src} data-lb={group} data-caption={alt(id)} aria-label={`View larger: ${alt(id)}`}>
+      <Image src={photo(id)} alt={alt(id)} widths={[420, 720]} sizes="(max-width: 700px) 80vw, 420px" />
+    </a>
+  ))}
+</div>
+<style>
+  .strip { display: grid; grid-auto-flow: column; grid-auto-columns: clamp(240px, 32vw, 420px); gap: 1rem; overflow-x: auto; scroll-snap-type: x mandatory; --edge: max(var(--gap), calc((100% - var(--wrap)) / 2)); padding: 0.25rem var(--edge) 1.25rem; scroll-padding-inline: var(--edge); scrollbar-width: thin; }
+  .strip a { scroll-snap-align: start; display: block; overflow: hidden; border-radius: var(--radius); cursor: zoom-in; }
+  .strip img { width: 100%; aspect-ratio: 4 / 5; object-fit: cover; transition: transform 0.5s ease; }
+  .strip a:hover img { transform: scale(1.05); }
+</style>

@@ -1,0 +1,32 @@
+---
+import Base from '../layouts/Base.astro';
+import EnquiryForm from '../components/EnquiryForm.astro';
+import { site, waLink } from '../data/site';
+---
+<Base title="Contact" seoTitle="Contact ERES, Six Mile, Guwahati" description="Contact ERES in Six Mile, Guwahati, Assam by phone, WhatsApp, email or the enquiry form, for solar projects across Northeast India.">
+  <section class="section ct">
+    <div class="wrap ct__grid">
+      <div>
+        <span class="eyebrow">Contact</span>
+        <h1>Talk to ERES</h1>
+        <p class="lede">Planning a project, looking for a solar machine for your work, or want to partner with us? We are happy to help.</p>
+        <ul class="ways">
+          <li><span>Call</span><a href={site.phoneHref}>{site.phone}</a></li>
+          <li><span>WhatsApp</span><a href={waLink()}>Chat with us</a></li>
+          <li><span>Email</span><a href={`mailto:${site.email}`}>{site.email}</a></li>
+          <li><span>Office</span><address>{site.address.line1}<br />{site.address.line2}, {site.address.region} {site.address.postcode}<br /><a href={site.mapUrl}>Open in Google Maps</a></address></li>
+        </ul>
+      </div>
+      <EnquiryForm />
+    </div>
+  </section>
+</Base>
+<style>
+  .ct { background: linear-gradient(180deg, var(--c-sand), var(--c-paper)); }
+  .ct__grid { display: grid; grid-template-columns: 1fr 1.2fr; gap: clamp(2rem, 5vw, 4rem); align-items: start; }
+  .ways { list-style: none; padding: 0; margin: 2rem 0; display: grid; gap: 1.1rem; }
+  .ways li { display: grid; grid-template-columns: 6.5rem 1fr; gap: 1rem; }
+  .ways span { font-weight: 600; color: var(--c-muted); text-transform: uppercase; font-size: 0.8rem; letter-spacing: 0.08em; padding-top: 0.25rem; }
+  .ways address { font-style: normal; }
+  @media (max-width: 900px) { .ct__grid { grid-template-columns: 1fr; } }
+</style>

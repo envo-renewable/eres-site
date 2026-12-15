@@ -1,0 +1,31 @@
+---
+// Off until IDs are set in Netlify env vars (PUBLIC_GA4_ID, PUBLIC_META_PIXEL_ID).
+const ga = import.meta.env.PUBLIC_GA4_ID;
+const pixel = import.meta.env.PUBLIC_META_PIXEL_ID;
+---
+{ga && (
+  <>
+    <script is:inline async src={`https://www.googletagmanager.com/gtag/js?id=${ga}`}></script>
+    <script is:inline define:vars={{ ga }}>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date()); gtag('config', ga);
+    </script>
+  </>
+)}
+{pixel && (
+  <script is:inline define:vars={{ pixel }}>
+    !function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');
+    fbq('init', pixel); fbq('track', 'PageView');
+  </script>
+)}
+<script is:inline>
+  // Track WhatsApp, call and download clicks once GA4 is live.
+  document.addEventListener('click', (e) => {
+    const a = e.target.closest && e.target.closest('a'); if (!a || !window.gtag) return;
+    const h = a.getAttribute('href') || '';
+    if (h.startsWith('https://wa.me')) gtag('event', 'whatsapp_click');
+    else if (h.startsWith('tel:')) gtag('event', 'call_click');
+    else if (h.endsWith('.pdf')) gtag('event', 'file_download', { file_name: h });
+  });
+</script>

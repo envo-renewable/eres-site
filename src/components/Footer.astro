@@ -1,0 +1,49 @@
+---
+import { nav, site, waLink } from '../data/site';
+import { verticals } from '../data/verticals';
+const year = new Date().getFullYear();
+---
+<footer class="ftr">
+  <div class="wrap ftr__grid">
+    <div>
+      <p class="ftr__logo">ERES</p>
+      <p>{site.legalName}</p>
+      <p class="ftr__desc">{site.description}</p>
+    </div>
+    <div>
+      <h3>Our work</h3>
+      <ul>{verticals.map((v) => <li><a href={`/our-work/${v.slug}/`}>{v.name}</a></li>)}</ul>
+    </div>
+    <div>
+      <h3>ERES</h3>
+      <ul>{nav.slice(1).map((n) => <li><a href={n.href}>{n.label}</a></li>)}<li><a href="/contact/">Contact</a></li></ul>
+    </div>
+    <div>
+      <h3>Talk to us</h3>
+      <address>
+        {site.address.line1}<br />{site.address.line2}, {site.address.region} {site.address.postcode}
+      </address>
+      <p><a href={site.phoneHref}>{site.phone}</a><br /><a href={waLink()}>WhatsApp</a> · <a href={`mailto:${site.email}`}>{site.email}</a></p>
+      <p class="ftr__social">{site.social.map((s) => <a href={s.href} rel="noopener">{s.name}</a>)}</p>
+    </div>
+  </div>
+  <div class="wrap ftr__base">
+    <span>© {year} {site.legalName}</span>
+    <a href="/privacy/">Privacy</a>
+  </div>
+</footer>
+<style>
+  .ftr { background: #0c1529; color: #c8cfdf; padding-top: 4rem; font-size: 1rem; }
+  .ftr a { color: #fff; text-decoration: none; }
+  .ftr a:hover { color: var(--c-sun); }
+  .ftr__grid { display: grid; grid-template-columns: 1.4fr 1fr 1fr 1.3fr; gap: 2.5rem; }
+  .ftr__logo { font-family: var(--f-head); font-weight: 700; font-size: 1.8rem; color: var(--c-brand); margin: 0 0 0.3rem; }
+  .ftr__desc { color: #9aa4bd; }
+  .ftr h3 { color: #fff; font-size: 0.85rem; text-transform: uppercase; letter-spacing: 0.1em; margin-bottom: 1rem; }
+  .ftr ul { list-style: none; padding: 0; margin: 0; display: grid; gap: 0.45rem; }
+  .ftr address { font-style: normal; margin-bottom: 0.8rem; }
+  .ftr__social { display: flex; flex-wrap: wrap; gap: 0.9rem; }
+  .ftr__base { display: flex; justify-content: space-between; gap: 1rem; border-top: 1px solid rgb(255 255 255 / 0.12); margin-top: 3rem; padding-block: 1.4rem; font-size: 0.88rem; color: #9aa4bd; }
+  @media (max-width: 860px) { .ftr__grid { grid-template-columns: 1fr 1fr; } }
+  @media (max-width: 520px) { .ftr__grid { grid-template-columns: 1fr; } }
+</style>

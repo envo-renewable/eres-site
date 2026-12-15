@@ -1,0 +1,28 @@
+---
+import { Image } from 'astro:assets';
+import { photo } from '../lib/photos';
+interface Props { eyebrow?: string; title: string; lede?: string; image?: string; alt?: string; chip?: string }
+const { eyebrow, title, lede, image, alt = '', chip } = Astro.props;
+---
+<section class="ph">
+  <div class="wrap ph__grid" class:list={[{ 'ph__grid--img': image }]}>
+    <div class="ph__text">
+      {eyebrow && <span class="eyebrow" style={chip ? `--chip:${chip}` : undefined}>{eyebrow}</span>}
+      <h1>{title}</h1>
+      {lede && <p class="lede">{lede}</p>}
+      <slot />
+    </div>
+    {image && (
+      <div class="ph__img">
+        <Image src={photo(image)} alt={alt} widths={[480, 800, 1200]} sizes="(max-width: 900px) 100vw, 560px" loading="eager" fetchpriority="high" />
+      </div>
+    )}
+  </div>
+</section>
+<style>
+  .ph { padding-block: clamp(2.5rem, 6vw, 5rem); background: linear-gradient(180deg, var(--c-sand), var(--c-paper)); }
+  .ph__grid { display: grid; gap: var(--gap); align-items: center; }
+  .ph__grid--img { grid-template-columns: 1.05fr 1fr; }
+  .ph__img img { border-radius: var(--radius); box-shadow: var(--shadow); aspect-ratio: 4 / 3; object-fit: cover; width: 100%; }
+  @media (max-width: 900px) { .ph__grid--img { grid-template-columns: 1fr; } }
+</style>

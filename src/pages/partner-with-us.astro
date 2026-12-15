@@ -1,0 +1,80 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHero from '../components/PageHero.astro';
+import Steps from '../components/Steps.astro';
+import Stats from '../components/Stats.astro';
+import EnquiryForm from '../components/EnquiryForm.astro';
+import { headline } from '../data/impact';
+import { partners } from '../data/recognition';
+import { site } from '../data/site';
+
+const ways = [
+  { title: 'Fund a programme', text: 'Social entrepreneurship grants, and livelihood or climate-focused funding for clean energy in underserved places.' },
+  { title: 'Invest in growth', text: 'Growth and expansion funding as ERES grows across the Northeast and deepens its livelihood work in BTR districts of Assam.' },
+  { title: 'Run a CSR project', text: 'Solar for health centres, schools, community lighting or village enterprises, delivered and maintained by our team.' },
+  { title: 'Work with government', text: 'Tender-based supply, installation and commissioning of decentralised solar systems for public institutions.' },
+  { title: 'Widen access to finance', text: 'Financial inclusion partnerships with banks and NBFCs, so more entrepreneurs can afford productive-use solar.' },
+  { title: 'Build capacity', text: 'Capacity building, business development support and ecosystem connections.' },
+];
+const steps = [
+  { title: 'Tender or brief', text: 'We study the requirement and prepare technical and financial proposals.' },
+  { title: 'Site assessment', text: 'Site visits, energy needs and existing infrastructure.' },
+  { title: 'Design', text: 'System design, capacities and technology choice for each site.' },
+  { title: 'Procure and install', text: 'Supply, installation, integration, testing and commissioning.' },
+  { title: 'Train and hand over', text: 'User training, documents and handover to the institution.' },
+  { title: 'Maintain', text: 'After-sales service, maintenance and annual maintenance contracts.' },
+];
+---
+<Base title="Partner with us" seoTitle="Partner with ERES: CSR, government and development funders" description="Fund, commission or partner on decentralised solar projects for health, education, lighting, disaster resilience and livelihoods across Northeast India." image="health-01">
+  <PageHero
+    eyebrow="Partner with us"
+    title="Let's bring energy where it's needed the most"
+    lede="ERES works with government departments, development organisations, CSR foundations, NGOs and financial institutions. You bring the mandate or the funding; we bring field experience in some of India's most remote places."
+    image="health-01"
+    alt="A large ground-mounted solar array in the hills"
+  >
+    <div class="btn-row">
+      <a class="btn btn--primary" href="#enquire">Start a conversation</a>
+      <a class="btn btn--ghost" href="/downloads/eres-company-profile.pdf">Company profile (PDF, 5 MB)</a>
+    </div>
+  </PageHero>
+  <Stats items={headline.slice(0, 4)} />
+  <section class="section">
+    <div class="wrap">
+      <div class="head"><span class="eyebrow">Ways to work together</span><h2>Where we can collaborate</h2></div>
+      <div class="grid grid--3 ways">{ways.map((w) => <div><h3>{w.title}</h3><p>{w.text}</p></div>)}</div>
+    </div>
+  </section>
+  <section class="section section--night">
+    <div class="wrap">
+      <div class="head"><span class="eyebrow">Delivery</span><h2>How an institutional project runs</h2><p class="lede">One team from proposal to maintenance, across many sites at once.</p></div>
+      <Steps steps={steps} />
+    </div>
+  </section>
+  <section class="section">
+    <div class="wrap">
+      <div class="head"><span class="eyebrow">Track record</span><h2>Organisations we have worked with</h2></div>
+      <ul class="plist">{partners.map((p) => <li>{p}</li>)}</ul>
+      <p style="margin-top:2rem"><a href="/impact/">See our impact and how we count it →</a> · <a href="/stories/">Read stories from the field →</a></p>
+    </div>
+  </section>
+  <section class="section section--sand" id="enquire">
+    <div class="wrap enq">
+      <div>
+        <span class="eyebrow">Start a conversation</span>
+        <h2>Tell us what you have in mind</h2>
+        <p class="lede">A programme, a tender, a CSR budget or just an idea. We will get back to you.</p>
+        <p>Or write to <a href={`mailto:${site.email}`}>{site.email}</a> · call <a href={site.phoneHref}>{site.phone}</a></p>
+      </div>
+      <EnquiryForm />
+    </div>
+  </section>
+</Base>
+<style>
+  .ways > div { background: #fff; padding: 1.6rem; border-radius: var(--radius); box-shadow: var(--shadow); border-top: 4px solid var(--c-brand); }
+  .ways p { color: var(--c-muted); margin: 0; }
+  .plist { list-style: none; padding: 0; display: flex; flex-wrap: wrap; gap: 0.6rem; }
+  .plist li { border: 1px solid var(--c-line); border-radius: 999px; padding: 0.45rem 1rem; font-weight: 600; color: var(--c-muted); background: #fff; }
+  .enq { display: grid; grid-template-columns: 1fr 1.2fr; gap: clamp(2rem, 5vw, 4rem); align-items: start; }
+  @media (max-width: 900px) { .enq { grid-template-columns: 1fr; } }
+</style>

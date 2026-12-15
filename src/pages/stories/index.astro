@@ -1,0 +1,14 @@
+---
+import Base from '../../layouts/Base.astro';
+import PageHero from '../../components/PageHero.astro';
+import StoryCard from '../../components/StoryCard.astro';
+import CTABand from '../../components/CTABand.astro';
+import { stories } from '../../data/stories';
+---
+<Base title="Stories" seoTitle="Solar stories from Northeast India | ERES" description="Stories from health centres, schools, homes and village enterprises powered by ERES's solar systems in Northeast India." image="disaster-09">
+  <PageHero eyebrow="Stories" title="Stories from the field" lede="What changes when the power stays on, told through the people and places we work with." />
+  <section class="section" style="padding-top:1rem">
+    <div class="wrap grid grid--3">{stories.map((s) => <StoryCard story={s} />)}</div>
+  </section>
+  <CTABand />
+</Base>

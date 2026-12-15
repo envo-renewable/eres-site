@@ -1,0 +1,76 @@
+---
+import { Image } from 'astro:assets';
+import Base from '../../layouts/Base.astro';
+import StoryCard from '../../components/StoryCard.astro';
+import CTABand from '../../components/CTABand.astro';
+import { stories, type Story } from '../../data/stories';
+import { bySlug } from '../../data/verticals';
+import { photo } from '../../lib/photos';
+import { site } from '../../data/site';
+import { alt } from '../../data/photo-alts';
+
+export function getStaticPaths() {
+  return stories.map((s) => ({ params: { slug: s.slug }, props: { s } }));
+}
+const { s } = Astro.props as { s: Story };
+const v = bySlug(s.vertical)!;
+const more = stories.filter((x) => x.slug !== s.slug).slice(0, 3);
+const schema = {
+  '@context': 'https://schema.org',
+  '@type': 'Article',
+  headline: s.title,
+  description: s.summary,
+  about: v.name,
+  contentLocation: { '@type': 'Place', name: s.place },
+  author: { '@type': 'Organization', name: site.legalName, url: site.url },
+  publisher: { '@type': 'Organization', name: site.legalName, url: site.url },
+  mainEntityOfPage: new URL(Astro.url.pathname, Astro.site).href,
+};
+---
+<Base title={s.title} description={s.summary} image={s.photo} type="article" schema={schema}>
+  <article>
+    <header class="sh wrap">
+      <a class="chip" style={`--chip:${v.chip}`} href={`/our-work/${v.slug}/`}>{v.name}</a>
+      <h1>{s.title}</h1>
+      <p class="lede">{s.summary}</p>
+      <p class="small">{s.place}{s.system && <> · {s.system}</>}</p>
+    </header>
+    <figure class="wrap sh__fig">
+      <Image src={photo(s.photo)} alt={alt(s.photo)} widths={[700, 1100, 1600]} sizes="(max-width: 1200px) 100vw, 1200px" loading="eager" />
+    </figure>
+    <div class="wrap sb">
+      <div class="prose">
+        {s.body.map((p) => <p>{p}</p>)}
+        {s.quote && <blockquote>“{s.quote.text}”<cite>{s.quote.by}</cite></blockquote>}
+        <p class="small">Source: {s.source}.</p>
+      </div>
+      <aside class="sb__facts">
+        <h2 class="visually-hidden">Key facts</h2>
+        {s.facts.map((f) => <div><strong>{f.value}</strong><span>{f.label}</span></div>)}
+        <a class="btn btn--primary" href={`/our-work/${v.slug}/#enquire`}>Plan a project like this</a>
+      </aside>
+    </div>
+  </article>
+  <section class="section section--sand">
+    <div class="wrap">
+      <div class="head"><span class="eyebrow">More stories</span></div>
+      <div class="grid grid--3">{more.map((x) => <StoryCard story={x} />)}</div>
+    </div>
+  </section>
+  <CTABand />
+</Base>
+<style>
+  .sh { padding-block: clamp(2.5rem, 6vw, 4.5rem) 2rem; max-width: 900px; }
+  .sh .chip { text-decoration: none; margin-bottom: 1rem; }
+  .sh__fig { margin-block: 0 3rem; }
+  .sh__fig img { border-radius: 20px; width: 100%; aspect-ratio: 16 / 8; object-fit: cover; }
+  .sh__fig figcaption { margin-top: 0.6rem; }
+  .sb { display: grid; grid-template-columns: 1fr 320px; gap: clamp(2rem, 5vw, 5rem); padding-bottom: var(--section); align-items: start; }
+  .sb__facts { display: grid; gap: 1rem; position: sticky; top: 100px; }
+  .sb__facts div { border-left: 4px solid var(--c-brand); padding: 0.2rem 0 0.2rem 1rem; display: grid; }
+  .sb__facts strong { font-family: var(--f-head); font-size: 1.7rem; font-weight: 500; color: var(--c-brand); line-height: 1.15; }
+  .sb__facts span { color: var(--c-muted); }
+  blockquote { font-family: var(--f-head); font-size: 1.5rem; line-height: 1.35; margin: 2rem 0; border-left: 4px solid var(--c-sun); padding-left: 1.2rem; }
+  blockquote cite { display: block; font-family: var(--f-body); font-style: normal; font-size: 0.95rem; color: var(--c-muted); margin-top: 0.6rem; }
+  @media (max-width: 900px) { .sb { grid-template-columns: 1fr; } .sb__facts { position: static; } }
+</style>

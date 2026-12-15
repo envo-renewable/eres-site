@@ -1,0 +1,121 @@
+---
+import { Image } from 'astro:assets';
+import Base from '../layouts/Base.astro';
+import PageHero from '../components/PageHero.astro';
+import Steps from '../components/Steps.astro';
+import EnquiryForm from '../components/EnquiryForm.astro';
+import { categories } from '../data/products';
+import { usv } from '../data/impact';
+import { photo } from '../lib/photos';
+import { waLink, site } from '../data/site';
+const schema = {
+  '@context': 'https://schema.org',
+  '@type': 'Service',
+  name: 'Solar livelihood solutions',
+  serviceType: 'Solar productive-use equipment',
+  provider: { '@type': 'Organization', name: site.legalName, url: site.url },
+  areaServed: site.states.map((s) => ({ '@type': 'State', name: s })),
+  hasOfferCatalog: {
+    '@type': 'OfferCatalog',
+    name: 'Solar livelihood solutions',
+    itemListElement: categories.map((c) => ({
+      '@type': 'OfferCatalog',
+      name: c.name,
+      itemListElement: c.products.map((p) => ({ '@type': 'Offer', itemOffered: { '@type': 'Product', name: p.name, description: p.what } })),
+    })),
+  },
+};
+
+const steps = [
+  { title: 'Tell us about your work', text: 'Call, WhatsApp or meet us through your SHG, FPO or cooperative.' },
+  { title: 'We visit and assess', text: 'We look at your work, your power supply and what a machine could change.' },
+  { title: 'We recommend a machine', text: 'Sized for your work, so you do not pay for more than you need.' },
+  { title: 'We help with finance', text: 'We link you to subsidies, bank loans and other support where available.' },
+  { title: 'We install and train', text: 'You learn to run the machine and take care of it.' },
+  { title: 'We stay in touch', text: 'Service, repairs and technical help after installation.' },
+];
+---
+<Base title="Livelihood solutions" seoTitle="Solar water pumps, rice hullers and livelihood machines | ERES" description="Solar water pumps, aerators, rice hullers, dryers, cold storage, silk spinning, sewing and pottery machines, power hammers and more for rural enterprises in Assam and Northeast India, with help on subsidies and loans." image="livelihood-07" schema={schema}>
+  <PageHero
+    eyebrow="Livelihood solutions"
+    title="Solar machines that help your business grow"
+    lede="Less hard manual work, lower power bills and more output. ERES supplies, installs and services solar-powered machines for farms and village enterprises, and helps you find subsidies and loans."
+    image="livelihood-07"
+    alt="A potter at a solar-powered pottery wheel"
+  >
+    <div class="btn-row">
+      <a class="btn btn--primary" href={waLink('Hello ERES, I would like to know about a solar machine for my work.')}>Ask on WhatsApp</a>
+      <a class="btn btn--ghost" href={site.phoneHref}>Call {site.phone}</a>
+    </div>
+  </PageHero>
+
+  <nav class="cats wrap" aria-label="Product categories">
+    {categories.map((c) => <a href={`#${c.slug}`}>{c.name}</a>)}
+  </nav>
+
+  {categories.map((c, i) => (
+    <section class:list={['section', 'cat', { 'section--sand': i % 2 === 1 }]} id={c.slug}>
+      <div class="wrap">
+        <h2>{c.name}</h2>
+        <div class="grid grid--3">
+          {c.products.map((p) => (
+            <article class="card prod">
+              {p.photo ? <Image src={photo(p.photo)} alt={`${p.name}`} widths={[400, 700]} sizes="(max-width: 700px) 100vw, 380px" /> : <div class="prod__ph" aria-hidden="true"><span>{c.name}</span></div>}
+              <div class="card__body">
+                <h3>{p.name}</h3>
+                <p>{p.what}</p>
+                <dl>
+                  <dt>Good for</dt><dd>{p.for}</dd>
+                  {p.range && <><dt>Sizes</dt><dd>{p.range}</dd></>}
+                </dl>
+                <a class="card__link" href={waLink(`Hello ERES, I would like to know more about the ${p.name.toLowerCase()}.`)}>Ask about this on WhatsApp →</a>
+              </div>
+            </article>
+          ))}
+        </div>
+      </div>
+    </section>
+  ))}
+
+  <section class="section section--night">
+    <div class="wrap">
+      <div class="head"><span class="eyebrow">How it works</span><h2>From first call to a working machine</h2></div>
+      <Steps steps={steps} />
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap">
+      <div class="head"><span class="eyebrow">Does it work?</span><h2>Entrepreneurs say it does</h2><p class="lede">{usv.sample}.</p></div>
+      <ul class="proof">{usv.points.slice(0, 4).map((p) => <li><strong>{p.value}</strong><span>{p.label}</span></li>)}</ul>
+      <p class="small">Source: {usv.source}. <a href="/stories/mintu-dutta-jorhat/">Read Mintu's story →</a></p>
+    </div>
+  </section>
+
+  <section class="section section--sand" id="enquire">
+    <div class="wrap enq">
+      <div>
+        <span class="eyebrow">Get in touch</span>
+        <h2>Tell us about your work</h2>
+        <p class="lede">We will call you back to talk about the right machine and how to pay for it.</p>
+        <p><a href="/downloads/eres-livelihood-solutions-catalogue.pdf">Download the full catalogue (PDF, 4 MB)</a></p>
+      </div>
+      <EnquiryForm preset="livelihoods" />
+    </div>
+  </section>
+</Base>
+<style>
+  .cats { display: flex; gap: 0.5rem; flex-wrap: wrap; padding-block: 1.25rem; position: sticky; top: 72px; z-index: 10; background: var(--c-paper); }
+  .cats a { border: 1px solid var(--c-line); background: #fff; border-radius: 999px; padding: 0.45rem 1rem; text-decoration: none; color: var(--c-ink); font-weight: 600; font-size: 0.95rem; }
+  .cats a:hover { border-color: var(--c-brand); }
+  .cat { scroll-margin-top: 140px; }
+  .prod dl { display: grid; grid-template-columns: auto 1fr; gap: 0.2rem 0.75rem; margin: 0.6rem 0 0; font-size: 0.95rem; }
+  .prod dt { font-weight: 600; }
+  .prod dd { margin: 0; color: var(--c-muted); }
+  .prod__ph { aspect-ratio: 4 / 3; background: radial-gradient(circle at 75% 25%, rgb(252 216 0 / 0.45), transparent 40%), linear-gradient(160deg, var(--c-night-2), var(--c-night)); display: grid; place-items: end start; padding: 1.2rem; color: #fff; font-family: var(--f-head); font-size: 0.8rem; letter-spacing: 0.1em; text-transform: uppercase; }
+  .proof { list-style: none; padding: 0; margin: 0 0 1rem; display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 1.25rem; }
+  .proof li { display: grid; }
+  .proof strong { font-family: var(--f-head); font-size: 2.2rem; font-weight: 500; color: var(--c-brand); }
+  .enq { display: grid; grid-template-columns: 1fr 1.2fr; gap: clamp(2rem, 5vw, 4rem); align-items: start; }
+  @media (max-width: 900px) { .enq { grid-template-columns: 1fr; } .cats { position: static; } }
+</style>

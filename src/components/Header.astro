@@ -1,0 +1,48 @@
+---
+import { nav, site, waLink } from '../data/site';
+const path = Astro.url.pathname;
+---
+<header class="hdr">
+  <div class="wrap hdr__in">
+    <a href="/" class="logo" aria-label="ERES home">
+      <span class="logo__mark">ERES</span>
+      <span class="logo__sub">Envo Renewable<br />Energy Services</span>
+    </a>
+    <nav class="hdr__nav" aria-label="Main">
+      {nav.map((n) => <a href={n.href} aria-current={path.startsWith(n.href) ? 'page' : undefined}>{n.label}</a>)}
+    </nav>
+    <div class="hdr__cta">
+      <a class="hdr__wa" href={waLink()} aria-label="WhatsApp ERES">WhatsApp</a>
+      <a class="btn btn--primary" href="/contact/">Contact us</a>
+    </div>
+    <details class="menu">
+      <summary aria-label="Open menu">Menu</summary>
+      <div class="menu__panel">
+        {nav.map((n) => <a href={n.href}>{n.label}</a>)}
+        <a href="/contact/">Contact us</a>
+        <a href={site.phoneHref}>Call {site.phone}</a>
+        <a href={waLink()}>WhatsApp us</a>
+      </div>
+    </details>
+  </div>
+</header>
+<style>
+  .hdr { position: sticky; top: 0; z-index: 50; background: rgb(251 248 242 / 0.94); backdrop-filter: blur(8px); border-bottom: 1px solid var(--c-line); }
+  .hdr__in { display: flex; align-items: center; gap: 1.5rem; min-height: 72px; }
+  .logo { display: flex; align-items: center; gap: 0.6rem; text-decoration: none; color: var(--c-ink); }
+  .logo__mark { font-family: var(--f-head); font-weight: 700; font-size: 1.6rem; color: var(--c-brand); letter-spacing: 0.02em; }
+  .logo__sub { font-size: 0.68rem; line-height: 1.15; color: var(--c-muted); text-transform: uppercase; letter-spacing: 0.06em; border-left: 1px solid var(--c-line); padding-left: 0.6rem; }
+  .hdr__nav { display: flex; gap: 1.3rem; margin-left: auto; }
+  .hdr__nav a { text-decoration: none; color: var(--c-ink); font-size: 0.98rem; font-weight: 600; padding: 0.3rem 0; border-bottom: 2px solid transparent; }
+  .hdr__nav a:hover, .hdr__nav a[aria-current] { border-color: var(--c-brand); color: var(--c-ink); }
+  .hdr__cta { display: flex; align-items: center; gap: 1rem; }
+  .hdr__cta .btn { padding: 0.6rem 1.1rem; }
+  .hdr__wa { font-weight: 600; text-decoration: none; color: #128c4a; font-size: 0.95rem; }
+  .menu { display: none; margin-left: auto; position: relative; }
+  .menu summary { list-style: none; cursor: pointer; font-family: var(--f-head); font-weight: 500; padding: 0.5rem 1rem; border: 2px solid var(--c-ink); border-radius: 999px; }
+  .menu summary::-webkit-details-marker { display: none; }
+  .menu__panel { position: absolute; right: 0; top: calc(100% + 0.6rem); background: #fff; box-shadow: var(--shadow); border-radius: var(--radius); padding: 0.75rem; display: grid; min-width: 240px; }
+  .menu__panel a { padding: 0.7rem 0.8rem; text-decoration: none; color: var(--c-ink); font-weight: 600; border-radius: var(--radius-sm); }
+  .menu__panel a:hover { background: var(--c-sand); }
+  @media (max-width: 1080px) { .hdr__nav, .hdr__cta { display: none; } .menu { display: block; } }
+</style>

@@ -1,0 +1,53 @@
+---
+import Base from '../../layouts/Base.astro';
+import PageHero from '../../components/PageHero.astro';
+import VerticalCards from '../../components/VerticalCards.astro';
+import Steps from '../../components/Steps.astro';
+import CTABand from '../../components/CTABand.astro';
+import { process } from '../../data/approach';
+import { site } from '../../data/site';
+---
+<Base title="Our work" seoTitle="Decentralised solar for health, schools, homes and livelihoods | ERES" description="ERES designs, installs and maintains decentralised solar systems for health centres, schools, homes, disaster response and rural enterprises across Northeast India." image="health-09">
+  <PageHero
+    eyebrow="Our work"
+    title="Solar power, built around how it will be used"
+    lede="ERES works in five areas. In each, we start with the people who will use the power, then design, install and look after the system with them."
+    image="health-09"
+    alt="A yellow health centre with rooftop solar panels, snow on the hills behind"
+  />
+  <section class="section">
+    <div class="wrap"><VerticalCards /></div>
+  </section>
+  <section class="section section--sand">
+    <div class="wrap">
+      <div class="head">
+        <span class="eyebrow">Two ways we work</span>
+        <h2>For institutions, and for entrepreneurs</h2>
+      </div>
+      <div class="grid grid--2 ways">
+        <div>
+          <h3>Institutional and tender projects</h3>
+          <p>For government departments, public institutions, development organisations, CSR foundations and NGOs. We take part in tenders and deliver projects across many sites: health centres, schools, street lighting and disaster response.</p>
+          <a href="/partner-with-us/">Partner with us →</a>
+        </div>
+        <div>
+          <h3>Direct to entrepreneurs</h3>
+          <p>For rural entrepreneurs, farmers and women-led enterprises. We find the right solar machine for the work, help arrange subsidies and loans, install it and train you to use it. We often work through SHGs, FPOs, cooperatives and livelihood missions.</p>
+          <a href="/livelihood-solutions/">See livelihood solutions →</a>
+        </div>
+      </div>
+    </div>
+  </section>
+  <section class="section">
+    <div class="wrap">
+      <div class="head"><span class="eyebrow">How a project runs</span><h2>From first visit to long-term support</h2></div>
+      <Steps steps={process} />
+      <p class="small" style="margin-top:2rem">We work in {site.states.join(', ')}.</p>
+    </div>
+  </section>
+  <CTABand />
+</Base>
+<style>
+  .ways > div { background: #fff; padding: 1.75rem; border-radius: var(--radius); box-shadow: var(--shadow); }
+  .ways a { font-family: var(--f-head); font-weight: 500; }
+</style>

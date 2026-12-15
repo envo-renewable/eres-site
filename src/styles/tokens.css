@@ -1,0 +1,31 @@
+/* Design tokens: colours, type, spacing. */
+:root {
+  --c-brand: #d8602c;
+  --c-brand-dark: #b04a1d;
+  --c-sun: #fcd800;
+  --c-night: #14213d;
+  --c-night-2: #1d2d52;
+  --c-ink: #1f2430;
+  --c-muted: #5b6070;
+  --c-line: #e6dfd3;
+  --c-paper: #fbf8f2;
+  --c-sand: #f4ecdf;
+  --c-white: #ffffff;
+
+  /* One colour per area of work */
+  --v-health: #2e8b57;
+  --v-education: #2f6db5;
+  --v-lighting: #e0a800;
+  --v-disaster: #3b4f7a;
+  --v-livelihoods: #d8602c;
+
+  --f-head: 'Lexend Variable', 'Lexend', system-ui, sans-serif;
+  --f-body: 'Source Sans 3', system-ui, -apple-system, 'Segoe UI', sans-serif;
+
+  --radius: 14px;
+  --radius-sm: 8px;
+  --shadow: 0 1px 2px rgb(20 33 61 / 0.06), 0 8px 24px rgb(20 33 61 / 0.08);
+  --wrap: 1200px;
+  --gap: clamp(1rem, 2.5vw, 2rem);
+  --section: clamp(3.5rem, 8vw, 6.5rem);
+}
