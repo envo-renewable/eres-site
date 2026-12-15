@@ -10,6 +10,8 @@
   --c-line: #e6dfd3;
   --c-paper: #fbf8f2;
   --c-sand: #f4ecdf;
+  --c-soft: #f7f3ec;
+  --c-tint: #fdf1e8;
   --c-white: #ffffff;
 
   /* One colour per area of work */
@@ -22,10 +24,10 @@
   --f-head: 'Lexend Variable', 'Lexend', system-ui, sans-serif;
   --f-body: 'Source Sans 3', system-ui, -apple-system, 'Segoe UI', sans-serif;
 
-  --radius: 14px;
+  --radius: 16px;
   --radius-sm: 8px;
-  --shadow: 0 1px 2px rgb(20 33 61 / 0.06), 0 8px 24px rgb(20 33 61 / 0.08);
+  --shadow: 0 1px 2px rgb(20 33 61 / 0.04), 0 10px 30px rgb(20 33 61 / 0.06);
   --wrap: 1200px;
   --gap: clamp(1rem, 2.5vw, 2rem);
-  --section: clamp(3.5rem, 8vw, 6.5rem);
+  --section: clamp(4rem, 9vw, 7.5rem);
 }

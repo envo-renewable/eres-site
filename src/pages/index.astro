@@ -7,9 +7,11 @@ import Steps from '../components/Steps.astro';
 import CTABand from '../components/CTABand.astro';
 import { photo } from '../lib/photos';
 import { site } from '../data/site';
-import { headline, usv } from '../data/impact';
+import { headline } from '../data/impact';
 import { storyBySlug } from '../data/stories';
-import { process, strengths } from '../data/approach';
+import { process } from '../data/approach';
+import Why from '../components/Why.astro';
+import Icon from '../components/Icon.astro';
 import { recognition, partners } from '../data/recognition';
 import PhotoStrip from '../components/PhotoStrip.astro';
 
@@ -40,47 +42,31 @@ const schema = [{
 ---
 <Base title="ERES" description="ERES designs, installs and maintains decentralised solar systems for health centres, schools, homes and rural enterprises in Assam, Meghalaya and across Northeast India." schema={schema}>
   <section class="hero">
-    <div class="wrap hero__grid">
-      <div>
-        <span class="pill">Guwahati, Assam · since {site.founded}</span>
-        <h1>Clean energy where it is needed most</h1>
-        <p class="lede">ERES designs, installs and maintains solar power for health centres, schools, homes and village enterprises in the remote parts of Northeast India.</p>
-        <div class="btn-row">
-          <a class="btn btn--primary" href="/our-work/">See our work</a>
-          <a class="btn btn--ghost" href="/partner-with-us/">Partner with us</a>
-        </div>
-        <p class="hero__alt">Run a small business or farm? <a href="/livelihood-solutions/">Explore solar livelihood machines →</a></p>
+    <div class="wrap hero__text">
+      <p class="hero__place">Guwahati, Assam · since {site.founded}</p>
+      <h1>Clean energy where it is <span>needed most</span></h1>
+      <p class="lede">ERES designs, installs and maintains solar power for health centres, schools, homes and village enterprises in the remote parts of Northeast India.</p>
+      <div class="btn-row">
+        <a class="btn btn--primary" href="/our-work/">See our work</a>
+        <a class="btn btn--ghost" href="/partner-with-us/">Partner with us</a>
       </div>
-      <figure class="hero__img">
-        <Image src={photo('livelihood-07')} alt="A potter shapes a pot on a solar-powered wheel, finished pots in front of him" widths={[600, 900, 1300]} sizes="(max-width: 900px) 100vw, 600px" loading="eager" fetchpriority="high" />
-        <figcaption class="badge">
-          <strong>DRE Enterprise of the Year (Northeast)</strong>
-          <span>CLEAN, India DRE Summit 2026</span>
-        </figcaption>
-      </figure>
     </div>
+    <PhotoStrip ratio="4 / 3" ids={['livelihood-07', 'health-09', 'disaster-04', 'lighting-02', 'livelihood-03', 'education-05', 'lighting-09', 'livelihood-13', 'health-03', 'disaster-07']} group="hero" />
   </section>
 
-  <Stats items={headline} note={`Source: ERES. CO₂e figure certified by Climate Collective Foundation (Oct 2018 – Mar 2026). <a href="/impact/">See how we count →</a>`} />
+  <Stats items={headline} note={`Source: ERES. CO₂e certified by Climate Collective Foundation (Oct 2018 – Mar 2026). <a href="/impact/">How we count</a>`} />
 
   <section class="section">
     <div class="wrap">
-      <div class="head">
-        <span class="eyebrow">What we do</span>
-        <h2>Five ways reliable power changes daily life</h2>
+      <div class="head head--split">
+        <div>
+          <span class="eyebrow">What we do</span>
+          <h2>Five ways reliable power changes daily life</h2>
+        </div>
         <p class="lede">We build each system around how it will be used: a labour room at night, a classroom screen, a rice huller, a rescue boat.</p>
       </div>
-      <VerticalCards />
+      <VerticalCards carousel />
     </div>
-  </section>
-
-  <section class="section section--tight">
-    <div class="wrap"><div class="head">
-      <span class="eyebrow">In the field</span>
-      <h2>Light where it is needed</h2>
-      <p class="lede">Tap any photo to see it larger.</p>
-    </div></div>
-    <PhotoStrip ids={['disaster-04', 'health-09', 'lighting-02', 'livelihood-13', 'education-05', 'lighting-09', 'livelihood-03', 'disaster-07', 'health-03', 'livelihood-10', 'education-07', 'disaster-09']} />
   </section>
 
   <section class="section section--sand">
@@ -90,35 +76,32 @@ const schema = [{
         <span class="eyebrow">From the field</span>
         <h2>{featured.title}</h2>
         <blockquote>“{featured.quote?.text}”<cite>{featured.quote?.by}</cite></blockquote>
-        <ul class="story__facts">{featured.facts.map((f) => <li><strong>{f.value}</strong> {f.label}</li>)}</ul>
+        <ul class="story__facts">{featured.facts.slice(0, 3).map((f) => <li><strong>{f.value}</strong><span>{f.label}</span></li>)}</ul>
         <a class="btn btn--primary" href={`/stories/${featured.slug}/`}>Read Mintu's story</a>
       </div>
-    </div>
-    <div class="wrap usv">
-      <p class="usv__title"><strong>What an independent survey found.</strong> {usv.sample}:</p>
-      <ul>{usv.points.slice(0, 4).map((p) => <li><strong>{p.value}</strong><span>{p.label}</span></li>)}</ul>
-      <p class="small">Source: {usv.source}. <a href="/impact/">More on our impact →</a></p>
     </div>
   </section>
 
   <section class="section">
     <div class="wrap">
-      <div class="head">
-        <span class="eyebrow">How we work</span>
-        <h2>We don't just install. We stay.</h2>
+      <div class="head head--split">
+        <div>
+          <span class="eyebrow">How we work</span>
+          <h2>We don't just install. We stay.</h2>
+        </div>
         <p class="lede">Every project, whether a tender for a hundred health centres or one rice huller, follows the same path.</p>
       </div>
       <Steps steps={process} />
     </div>
   </section>
 
-  <section class="section section--night">
+  <section class="section section--sand">
     <div class="wrap">
-      <div class="head">
+      <div class="head head--center">
         <span class="eyebrow">Why ERES</span>
         <h2>What makes us different</h2>
       </div>
-      <div class="why">{strengths.map((s) => <div><h3>{s.title}</h3><p>{s.text}</p></div>)}</div>
+      <Why />
     </div>
   </section>
 
@@ -128,7 +111,7 @@ const schema = [{
         <span class="eyebrow">Recognition</span>
         <h2>Recognised by the sector</h2>
       </div>
-      <ul class="rec">{recognition.slice(0, 6).map((r) => <li><strong>{r.title}</strong><span>{r.by}, {r.year}</span></li>)}</ul>
+      <ul class="rec">{recognition.slice(0, 4).map((r) => <li><span class="rec__icon"><Icon name="award" size={30} /></span><strong>{r.title}</strong><span>{r.by}, {r.year}</span></li>)}</ul>
       <div class="partners">
         <p class="small">Some of the organisations we have worked with</p>
         <ul>{partners.map((p) => <li>{p}</li>)}</ul>
@@ -136,60 +119,41 @@ const schema = [{
     </div>
   </section>
 
-  <section class="section section--sand">
-    <div class="wrap where">
-      <div>
-        <span class="eyebrow">Where we work</span>
-        <h2>Across Northeast India</h2>
-        <p class="lede">From flood-prone river villages to health centres in the snow. Our aim is to work in all eight states of the region.</p>
-      </div>
-      <ul class="states">{site.states.map((s) => <li>{s}</li>)}</ul>
-    </div>
-  </section>
-
   <CTABand />
 </Base>
 
 <style>
-  .hero { padding-block: clamp(2.5rem, 6vw, 5rem) clamp(3rem, 6vw, 5rem); background: linear-gradient(180deg, var(--c-sand), var(--c-paper)); }
-  .hero__grid { display: grid; grid-template-columns: 1fr 1.05fr; gap: clamp(2rem, 5vw, 4rem); align-items: center; }
-  .hero h1 { font-size: clamp(2.4rem, 5.4vw, 4rem); }
-  .pill { display: inline-block; background: #fff; border: 1px solid var(--c-line); border-radius: 999px; padding: 0.35rem 0.9rem; font-size: 0.85rem; font-weight: 600; color: var(--c-muted); margin-bottom: 1.2rem; }
-  .hero__alt { margin-top: 1.4rem; color: var(--c-muted); }
-  .hero__img { margin: 0; position: relative; }
-  .hero__img img { border-radius: 20px; aspect-ratio: 5 / 4; object-fit: cover; box-shadow: var(--shadow); }
-  .badge { position: absolute; left: -1.25rem; bottom: 1.5rem; background: #fff; border-radius: var(--radius); box-shadow: var(--shadow); padding: 0.9rem 1.1rem; display: grid; border-left: 5px solid var(--c-sun); max-width: 300px; }
-  .badge strong { font-family: var(--f-head); font-weight: 600; font-size: 0.98rem; line-height: 1.25; }
-  .badge span { font-size: 0.85rem; color: var(--c-muted); }
-  @media (max-width: 900px) { .hero__grid { grid-template-columns: 1fr; } .badge { left: 0.75rem; bottom: 0.75rem; } }
+  .hero { padding-block: clamp(3.5rem, 8vw, 6.5rem) clamp(1rem, 3vw, 2rem); }
+  .hero__text { text-align: center; max-width: 960px; margin-bottom: clamp(2.5rem, 5vw, 4rem); }
+  .hero__place { font-size: 0.9rem; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: var(--c-muted); margin-bottom: 1.4rem; }
+  .hero h1 { font-size: clamp(2.6rem, 6.2vw, 4.8rem); line-height: 1.05; letter-spacing: -0.03em; max-width: 15ch; margin-inline: auto; }
+  .hero h1 span { color: var(--c-brand); }
+  .hero .lede { margin-inline: auto; max-width: 40rem; }
+  .hero .btn-row { justify-content: center; }
 
-  .story { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(2rem, 5vw, 4rem); align-items: center; }
-  .story__img { border-radius: 20px; aspect-ratio: 4 / 3; object-fit: cover; width: 100%; }
-  blockquote { font-family: var(--f-head); font-size: clamp(1.3rem, 2.4vw, 1.7rem); line-height: 1.35; margin: 0 0 1.25rem; border-left: 4px solid var(--c-brand); padding-left: 1.1rem; }
-  blockquote cite { display: block; font-family: var(--f-body); font-style: normal; font-size: 0.95rem; color: var(--c-muted); margin-top: 0.6rem; }
-  .story__facts { list-style: none; padding: 0; margin: 0 0 1.75rem; display: grid; gap: 0.4rem; }
-  .story__facts strong { font-family: var(--f-head); color: var(--c-brand); }
-  .usv { margin-top: 3.5rem; padding-top: 2rem; border-top: 1px solid #e2d6c3; }
-  .usv ul { list-style: none; padding: 0; margin: 1rem 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 1.25rem; }
-  .usv li { display: grid; }
-  .usv li strong { font-family: var(--f-head); font-size: 2rem; font-weight: 500; color: var(--c-brand); }
-  @media (max-width: 900px) { .story { grid-template-columns: 1fr; } }
+  .head--split { max-width: none; display: grid; grid-template-columns: 1fr 1fr; gap: 1rem clamp(2rem, 6vw, 5rem); align-items: end; }
+  .head--split h2 { margin: 0; }
+  @media (max-width: 860px) { .head--split { grid-template-columns: 1fr; } }
 
-  .why { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)); gap: 2rem 2.5rem; }
-  .why div { border-top: 1px solid rgb(255 255 255 / 0.15); padding-top: 1.1rem; }
-  .why h3::before { content: ''; display: inline-block; width: 0.6rem; height: 0.6rem; border-radius: 50%; background: var(--c-sun); margin-right: 0.6rem; vertical-align: middle; box-shadow: 0 0 12px var(--c-sun); }
-  .why p { color: #c8cfdf; margin: 0; }
+  .story { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(2rem, 6vw, 5rem); align-items: center; }
+  .story__img { border-radius: 20px; aspect-ratio: 4 / 5; object-fit: cover; width: 100%; }
+  blockquote { font-family: var(--f-head); font-size: clamp(1.25rem, 2.2vw, 1.55rem); line-height: 1.4; margin: 0 0 2rem; color: var(--c-ink); }
+  blockquote cite { display: block; font-family: var(--f-body); font-style: normal; font-size: 0.95rem; color: var(--c-muted); margin-top: 0.8rem; }
+  .story__facts { list-style: none; padding: 1.5rem 0 0; margin: 0 0 2rem; display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem; border-top: 1px solid var(--c-line); }
+  .story__facts li { display: grid; gap: 0.2rem; }
+  .story__facts strong { font-family: var(--f-head); font-weight: 400; font-size: 1.6rem; color: var(--c-brand); line-height: 1.1; }
+  .story__facts span { font-size: 0.92rem; color: var(--c-muted); line-height: 1.35; }
+  @media (max-width: 900px) { .story { grid-template-columns: 1fr; } .story__img { aspect-ratio: 4 / 3; } }
+  @media (max-width: 520px) { .story__facts { grid-template-columns: 1fr; } }
 
-  .rec { list-style: none; padding: 0; margin: 0 0 3rem; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 330px), 1fr)); gap: 1rem; }
-  .rec li { background: #fff; border-radius: var(--radius); padding: 1.1rem 1.3rem; box-shadow: var(--shadow); display: grid; border-top: 4px solid var(--c-sun); }
-  .rec strong { font-family: var(--f-head); font-weight: 600; }
-  .rec span { color: var(--c-muted); font-size: 0.95rem; }
+  .rec { list-style: none; padding: 0; margin: 0 0 clamp(3rem, 6vw, 4.5rem); display: grid; grid-template-columns: repeat(4, 1fr); gap: 1.25rem; }
+  .rec li { background: var(--c-soft); border-radius: var(--radius); padding: 2rem 1.4rem; display: grid; justify-items: center; align-content: start; text-align: center; gap: 0.4rem; }
+  .rec__icon { color: var(--c-brand); margin-bottom: 0.6rem; }
+  .rec strong { font-family: var(--f-head); font-weight: 500; line-height: 1.3; }
+  .rec li > span:last-child { color: var(--c-muted); font-size: 0.92rem; line-height: 1.4; }
+  @media (max-width: 960px) { .rec { grid-template-columns: 1fr 1fr; } }
+  @media (max-width: 520px) { .rec { gap: 0.75rem; } .rec li { padding: 1.4rem 0.9rem; } .rec strong { font-size: 0.95rem; } .rec li > span:last-child { font-size: 0.82rem; } }
   .partners { text-align: center; }
-  .partners ul { list-style: none; padding: 0; margin: 1rem 0 0; display: flex; flex-wrap: wrap; justify-content: center; gap: 0.6rem; }
-  .partners li { border: 1px solid var(--c-line); border-radius: 999px; padding: 0.45rem 1rem; font-weight: 600; color: var(--c-muted); background: #fff; font-size: 0.95rem; }
-
-  .where { display: grid; grid-template-columns: 1.2fr 1fr; gap: 2rem; align-items: center; }
-  .states { list-style: none; padding: 0; margin: 0; display: flex; flex-wrap: wrap; gap: 0.6rem; }
-  .states li { background: var(--c-night); color: #fff; padding: 0.6rem 1.2rem; border-radius: 999px; font-family: var(--f-head); }
-  @media (max-width: 900px) { .where { grid-template-columns: 1fr; } }
+  .partners ul { list-style: none; padding: 0; margin: 1.25rem auto 0; max-width: 60rem; display: flex; flex-wrap: wrap; justify-content: center; gap: 0.75rem 2.25rem; }
+  .partners li { font-weight: 600; color: var(--c-muted); font-size: 0.98rem; }
 </style>

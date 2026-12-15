@@ -1,0 +1,20 @@
+---
+import Icon from './Icon.astro';
+import { strengths } from '../data/approach';
+---
+<ul class="why">
+  {strengths.map((s) => (
+    <li>
+      <span class="why__icon"><Icon name={s.icon} size={28} /></span>
+      <div><h3>{s.title}</h3><p>{s.text}</p></div>
+    </li>
+  ))}
+</ul>
+<style>
+  .why { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: 1fr 1fr; column-gap: clamp(2rem, 5vw, 4.5rem); }
+  .why li { display: flex; gap: 1.4rem; align-items: flex-start; padding-block: 1.8rem; border-bottom: 1px solid var(--c-line); }
+  .why__icon { flex: none; width: 64px; height: 64px; border-radius: 12px; background: var(--c-night); color: var(--c-sun); display: grid; place-items: center; }
+  .why h3 { font-size: 1.2rem; font-weight: 500; margin-bottom: 0.35rem; }
+  .why p { margin: 0; color: var(--c-muted); }
+  @media (max-width: 800px) { .why { grid-template-columns: 1fr; } .why__icon { width: 52px; height: 52px; } }
+</style>

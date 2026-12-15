@@ -8,10 +8,10 @@ export const process = [
 ];
 
 export const strengths = [
-  { title: 'The whole job, end to end', text: 'From needs assessment and design to installation, commissioning and after-sales support.' },
-  { title: 'At home in the Northeast', text: 'Years of work in remote, hard-to-reach places across the region.' },
-  { title: 'Community first', text: 'We work through SHGs, local institutions and grassroots groups to find real needs.' },
-  { title: 'Help with finance', text: 'We link customers to subsidies, banks and other ways to afford the upfront cost.' },
-  { title: 'Many sectors, one team', text: 'Health, education, homes, disaster response and rural livelihoods.' },
-  { title: 'Support that lasts', text: 'Training, maintenance and technical help long after the installation.' },
+  { icon: 'check', title: 'The whole job, end to end', text: 'From needs assessment and design to installation, commissioning and after-sales support.' },
+  { icon: 'mountain', title: 'At home in the Northeast', text: 'Years of work in remote, hard-to-reach places across the region.' },
+  { icon: 'users', title: 'Community first', text: 'We work through SHGs, local institutions and grassroots groups to find real needs.' },
+  { icon: 'wallet', title: 'Help with finance', text: 'We link customers to subsidies, banks and other ways to afford the upfront cost.' },
+  { icon: 'layers', title: 'Many sectors, one team', text: 'Health, education, homes, disaster response and rural livelihoods.' },
+  { icon: 'wrench', title: 'Support that lasts', text: 'Training, maintenance and technical help long after the installation.' },
 ];

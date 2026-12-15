@@ -80,7 +80,29 @@ const graph = [
     <Lightbox />
     <script>
       // Gentle reveal on scroll (skipped when the visitor prefers reduced motion)
-      const els = document.querySelectorAll('main .section .head, main .card, main .steps li, main .stats__list li, main .gal a, main .strip a, main .why > div');
+      // Carousels: round prev/next buttons scroll the row by one card
+      document.querySelectorAll<HTMLElement>('[data-car]').forEach((car) => {
+        const track = car.querySelector<HTMLElement>('[data-car-track]');
+        if (!track) return;
+        const [prev, next] = car.querySelectorAll<HTMLButtonElement>('.car__btn');
+        const step = () => { const first = track.children[0] as HTMLElement | undefined; return first ? first.offsetWidth + parseFloat(getComputedStyle(track).columnGap || '0') : track.clientWidth; };
+        prev?.addEventListener('click', () => track.scrollBy({ left: -step(), behavior: 'smooth' }));
+        next?.addEventListener('click', () => track.scrollBy({ left: step(), behavior: 'smooth' }));
+        const update = () => {
+          const max = track.scrollWidth - track.clientWidth;
+          car.classList.toggle('car--static', max <= 2);
+          if (prev) prev.disabled = track.scrollLeft <= 2;
+          if (next) next.disabled = track.scrollLeft >= max - 2;
+        };
+        track.addEventListener('scroll', update, { passive: true });
+        window.addEventListener('resize', update);
+        update();
+      });
+      // Header rule appears once the page scrolls
+      const onScroll = () => document.documentElement.classList.toggle('scrolled', window.scrollY > 8);
+      window.addEventListener('scroll', onScroll, { passive: true }); onScroll();
+
+      const els = [...document.querySelectorAll('main .section .head, main .card, main .stats__list li, main .gal a, main .why li, main [data-car]')].filter((el) => !el.closest('[data-car-track]'));
       if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches && 'IntersectionObserver' in window) {
         els.forEach((el) => el.classList.add('reveal'));
         const io = new IntersectionObserver((entries) => {

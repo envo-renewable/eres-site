@@ -2,20 +2,29 @@
 import { Image, getImage } from 'astro:assets';
 import { photo } from '../lib/photos';
 import { alt } from '../data/photo-alts';
-interface Props { ids: string[]; group?: string }
-const { ids, group = 'strip' } = Astro.props;
+import Icon from './Icon.astro';
+interface Props { ids: string[]; group?: string; ratio?: string }
+const { ids, group = 'strip', ratio = '4 / 5' } = Astro.props;
 const items = await Promise.all(ids.map(async (id) => ({ id, big: await getImage({ src: photo(id), width: 1800, format: 'webp' }) })));
 ---
-<div class="strip" tabindex="0" aria-label="Photos from the field (scroll sideways)">
-  {items.map(({ id, big }) => (
-    <a href={big.src} data-lb={group} data-caption={alt(id)} aria-label={`View larger: ${alt(id)}`}>
-      <Image src={photo(id)} alt={alt(id)} widths={[420, 720]} sizes="(max-width: 700px) 80vw, 420px" />
-    </a>
-  ))}
+<div class="pstrip" data-car>
+  <div class="strip" data-car-track tabindex="0" aria-label="Photos from the field (scroll sideways)" style={`--ratio:${ratio}`}>
+    {items.map(({ id, big }) => (
+      <a href={big.src} data-lb={group} data-caption={alt(id)} aria-label={`View larger: ${alt(id)}`}>
+        <Image src={photo(id)} alt={alt(id)} widths={[480, 800]} sizes="(max-width: 700px) 85vw, 460px" />
+      </a>
+    ))}
+  </div>
+  <div class="wrap car__nav">
+    <button type="button" class="car__btn" data-dir="-1" aria-label="Previous photos"><Icon name="arrow-left" size={20} /></button>
+    <button type="button" class="car__btn" data-dir="1" aria-label="Next photos"><Icon name="arrow-right" size={20} /></button>
+  </div>
 </div>
 <style>
-  .strip { display: grid; grid-auto-flow: column; grid-auto-columns: clamp(240px, 32vw, 420px); gap: 1rem; overflow-x: auto; scroll-snap-type: x mandatory; --edge: max(var(--gap), calc((100% - var(--wrap)) / 2)); padding: 0.25rem var(--edge) 1.25rem; scroll-padding-inline: var(--edge); scrollbar-width: thin; }
+  .strip { display: grid; grid-auto-flow: column; grid-auto-columns: clamp(260px, 31vw, 460px); gap: 1.25rem; overflow-x: auto; scroll-snap-type: x mandatory; --edge: max(var(--gap), calc((100% - var(--wrap)) / 2)); padding: 0 var(--edge); scroll-padding-inline: var(--edge); scrollbar-width: none; }
+  .strip::-webkit-scrollbar { display: none; }
   .strip a { scroll-snap-align: start; display: block; overflow: hidden; border-radius: var(--radius); cursor: zoom-in; }
-  .strip img { width: 100%; aspect-ratio: 4 / 5; object-fit: cover; transition: transform 0.5s ease; }
-  .strip a:hover img { transform: scale(1.05); }
+  .strip img { width: 100%; aspect-ratio: var(--ratio); object-fit: cover; transition: transform 0.6s ease; }
+  .strip a:hover img { transform: scale(1.04); }
+  @media (max-width: 620px) { .strip { grid-auto-columns: 85%; gap: 0.9rem; } }
 </style>

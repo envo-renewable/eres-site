@@ -3,29 +3,41 @@ import { Image } from 'astro:assets';
 import { photo } from '../lib/photos';
 import { verticals } from '../data/verticals';
 import { alt } from '../data/photo-alts';
-interface Props { exclude?: string }
-const list = verticals.filter((v) => v.slug !== Astro.props.exclude);
+import Icon from './Icon.astro';
+import Carousel from './Carousel.astro';
+interface Props { exclude?: string; carousel?: boolean }
+const { exclude, carousel = false } = Astro.props;
+const list = verticals.filter((v) => v.slug !== exclude);
 ---
-<div class:list={["vc", { "vc--four": list.length === 4 }]}>
-  {list.map((v) => (
-    <a class="card" href={`/our-work/${v.slug}/`}>
-      <Image src={photo(v.hero)} alt={alt(v.hero)} widths={[400, 700]} sizes="(max-width: 700px) 100vw, 380px" />
-      <div class="card__body">
-        <span class="chip" style={`--chip:${v.chip}`}>{v.name}</span>
-        <h3>{v.headline}</h3>
-        <p>{v.short}</p>
-        <span class="card__link">Explore →</span>
-      </div>
-    </a>
-  ))}
-</div>
+{carousel ? (
+  <Carousel label="Areas of work, scroll sideways">
+    {list.map((v) => (
+      <a class="card vcard" href={`/our-work/${v.slug}/`}>
+        <Image src={photo(v.hero)} alt={alt(v.hero)} widths={[400, 700]} sizes="(max-width: 700px) 85vw, 400px" />
+        <div class="card__body">
+          <span class="chip" style={`--chip:${v.chip}`}>{v.name}</span>
+          <h3>{v.headline}</h3>
+          <p>{v.short}</p>
+          <span class="card__go" aria-hidden="true"><Icon name="arrow-right" size={18} /></span>
+        </div>
+      </a>
+    ))}
+  </Carousel>
+) : (
+  <div class="vc">
+    {list.map((v) => (
+      <a class="card vcard" href={`/our-work/${v.slug}/`}>
+        <Image src={photo(v.hero)} alt={alt(v.hero)} widths={[400, 700]} sizes="(max-width: 700px) 100vw, 380px" />
+        <div class="card__body">
+          <span class="chip" style={`--chip:${v.chip}`}>{v.name}</span>
+          <h3>{v.headline}</h3>
+          <p>{v.short}</p>
+          <span class="card__go" aria-hidden="true"><Icon name="arrow-right" size={18} /></span>
+        </div>
+      </a>
+    ))}
+  </div>
+)}
 <style>
-  .vc { display: grid; gap: var(--gap); grid-template-columns: repeat(6, 1fr); }
-  .vc > :nth-child(-n+3) { grid-column: span 2; }
-  .vc > :nth-child(n+4) { grid-column: span 3; }
-  .vc > :nth-child(n+4) img { aspect-ratio: 16 / 9; }
-  .vc--four > * { grid-column: span 3 !important; }
-  .vc--four img { aspect-ratio: 16 / 9; }
-  @media (max-width: 960px) { .vc { grid-template-columns: 1fr 1fr; } .vc > * { grid-column: auto !important; } }
-  @media (max-width: 620px) { .vc { grid-template-columns: 1fr; } }
+  .vc { display: grid; gap: 1.5rem; grid-template-columns: repeat(auto-fill, minmax(min(100%, 320px), 1fr)); }
 </style>

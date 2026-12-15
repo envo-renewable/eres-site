@@ -1,0 +1,20 @@
+---
+// A row of cards that scrolls sideways, with round prev/next buttons.
+import Icon from './Icon.astro';
+interface Props { label: string; per?: number }
+const { label, per = 3 } = Astro.props;
+---
+<div class="car" data-car style={`--per:${per}`}>
+  <div class="car__track" data-car-track tabindex="0" role="region" aria-label={label}><slot /></div>
+  <div class="car__nav">
+    <button type="button" class="car__btn" data-dir="-1" aria-label="Previous"><Icon name="arrow-left" size={20} /></button>
+    <button type="button" class="car__btn" data-dir="1" aria-label="Next"><Icon name="arrow-right" size={20} /></button>
+  </div>
+</div>
+<style>
+  .car__track { display: grid; grid-auto-flow: column; grid-auto-columns: calc((100% - (var(--per) - 1) * 1.5rem) / var(--per)); gap: 1.5rem; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; padding-bottom: 0.25rem; }
+  .car__track::-webkit-scrollbar { display: none; }
+  .car__track > :global(*) { scroll-snap-align: start; }
+  @media (max-width: 960px) { .car__track { grid-auto-columns: calc((100% - 1.5rem) / 2); } }
+  @media (max-width: 620px) { .car__track { grid-auto-columns: 86%; gap: 1rem; } }
+</style>

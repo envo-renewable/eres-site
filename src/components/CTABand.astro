@@ -6,25 +6,27 @@ const {
   text = 'Whether you fund, run or need a project, ERES can help you plan it, install it and keep it working.',
 } = Astro.props;
 ---
-<section class="cta">
-  <div class="wrap cta__in">
-    <div>
+<section class="ctaw">
+  <div class="wrap">
+    <div class="cta">
       <h2>{title}</h2>
       <p>{text}</p>
-    </div>
-    <div class="cta__btns">
-      <a class="btn btn--sun" href="/partner-with-us/">Partner with us</a>
-      <a class="btn btn--ghost" href={waLink('Hello ERES, I would like to know about solar livelihood machines.')}>Ask about livelihood machines</a>
+      <div class="cta__btns">
+        <a class="btn btn--sun" href="/partner-with-us/">Partner with us</a>
+        <a class="btn btn--ghost" href={waLink('Hello ERES, I would like to know about solar livelihood machines.')}>Ask about livelihood machines</a>
+      </div>
     </div>
   </div>
 </section>
 <style>
-  .cta { background: var(--c-night); color: #c8cfdf; padding-block: clamp(3rem, 6vw, 4.5rem); position: relative; overflow: hidden; }
-  .cta::before { content: ''; position: absolute; right: -120px; top: -120px; width: 380px; height: 380px; border-radius: 50%; background: radial-gradient(circle, rgb(252 216 0 / 0.35), transparent 65%); }
-  .cta__in { display: flex; align-items: center; justify-content: space-between; gap: 2rem; flex-wrap: wrap; position: relative; }
-  .cta h2 { color: #fff; margin-bottom: 0.4rem; }
-  .cta p { margin: 0; max-width: 40rem; }
-  .cta__btns { display: flex; gap: 0.75rem; flex-wrap: wrap; }
-  .cta .btn--ghost { color: #fff; }
+  .ctaw { padding-block: 0 clamp(3rem, 7vw, 5.5rem); }
+  :global(.section--sand) + .ctaw, :global(.section--night) + .ctaw, :global(.stats) + .ctaw, :global(.ph) + .ctaw { padding-top: clamp(3rem, 7vw, 5.5rem); }
+  .cta { background: var(--c-night); color: #c8cfdf; border-radius: 24px; padding: clamp(2.5rem, 6vw, 4.5rem) clamp(1.5rem, 5vw, 4rem); text-align: center; position: relative; overflow: hidden; }
+  .cta::before { content: ''; position: absolute; left: 50%; top: -220px; translate: -50% 0; width: 520px; height: 420px; border-radius: 50%; background: radial-gradient(circle, rgb(252 216 0 / 0.28), transparent 65%); pointer-events: none; }
+  .cta > * { position: relative; }
+  .cta h2 { color: #fff; max-width: 32rem; margin: 0 auto 0.8rem; }
+  .cta p { margin: 0 auto; max-width: 36rem; }
+  .cta__btns { display: flex; gap: 0.75rem; flex-wrap: wrap; justify-content: center; margin-top: 2rem; }
+  .cta .btn--ghost { color: #fff; border-color: rgb(255 255 255 / 0.5); }
   .cta .btn--ghost:hover { background: #fff; color: var(--c-night); }
 </style>

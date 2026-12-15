@@ -20,9 +20,10 @@ const { eyebrow, title, lede, image, alt = '', chip } = Astro.props;
   </div>
 </section>
 <style>
-  .ph { padding-block: clamp(2.5rem, 6vw, 5rem); background: linear-gradient(180deg, var(--c-sand), var(--c-paper)); }
-  .ph__grid { display: grid; gap: var(--gap); align-items: center; }
+  .ph { padding-block: clamp(3rem, 7vw, 6rem) clamp(3rem, 6vw, 5rem); }
+  .ph__grid { display: grid; gap: clamp(2rem, 5vw, 4.5rem); align-items: center; }
+  .ph__text :global(.lede) { margin-bottom: 0; }
   .ph__grid--img { grid-template-columns: 1.05fr 1fr; }
-  .ph__img img { border-radius: var(--radius); box-shadow: var(--shadow); aspect-ratio: 4 / 3; object-fit: cover; width: 100%; }
+  .ph__img img { border-radius: 20px; aspect-ratio: 4 / 3; object-fit: cover; width: 100%; }
   @media (max-width: 900px) { .ph__grid--img { grid-template-columns: 1fr; } }
 </style>
